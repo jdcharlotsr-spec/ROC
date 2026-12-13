@@ -350,6 +350,14 @@ body.mission-dialog-open{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.mission-dialog[open]{animation:none}}
 
+
+/* Mission video players */
+#gallery .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#gallery .video-card video{display:block;width:100%;height:clamp(300px,40vw,500px);object-fit:contain;background:#102f27}
+#gallery .video-card .gallery-caption{min-height:0}
+#gallery .video-duration{display:inline;color:var(--muted);font-weight:700;margin-left:6px;font-variant-numeric:tabular-nums}
+@media(max-width:650px){#gallery .video-grid{grid-template-columns:1fr}#gallery .video-card video{height:min(125vw,480px)}}
+
 </style>
 </head>
 <body>
@@ -510,7 +518,7 @@ body.mission-dialog-open{overflow:hidden}
         </div>
         <a class="view-link" href="#contact">Share Your Media &nbsp;→</a>
       </div>
-      <p class="gallery-intro">Take a closer look at ROC International in action. This gallery highlights moments from outreach, mission service, community distribution, and field ministry. The photo gallery is active now, and the video gallery is ready for mission recap videos, testimonies, and ministry highlights.</p>
+      <p class="gallery-intro">Take a closer look at ROC International in action. This gallery highlights moments from outreach, mission service, community distribution, and field ministry. Explore photographs and videos of mission teams serving communities through practical care, fellowship, and faith in action.</p>
 
       <div class="section-title-row" style="margin-top:12px">
         <div>
@@ -520,28 +528,93 @@ body.mission-dialog-open{overflow:hidden}
       </div>
       <div class="gallery-grid">
         <article class="gallery-item">
-          <img src="assets/gallery-photo-1.webp" alt="Children and ministry team gathered outside in Kenya">
+          <img src="assets/gallery-photo-1.webp" alt="Children and ministry team gathered outside in Kenya" loading="lazy" decoding="async">
           <div class="gallery-caption"><strong>Joyful Community Moments</strong><span>Children and community members gather during outreach and distribution in Kenya.</span></div>
         </article>
         <article class="gallery-item">
-          <img src="assets/gallery-photo-2.webp" alt="Volunteer smiling while serving on a mission trip">
+          <img src="assets/gallery-photo-2.webp" alt="Volunteer smiling while serving on a mission trip" loading="lazy" decoding="async">
           <div class="gallery-caption"><strong>Serving With Compassion</strong><span>ROC team members connect personally with the people they serve through love in action.</span></div>
         </article>
         <article class="gallery-item">
-          <img src="assets/gallery-photo-3.webp" alt="Mission team distributing food in a community setting">
+          <img src="assets/gallery-photo-3.webp" alt="Mission team distributing food in a community setting" loading="lazy" decoding="async">
           <div class="gallery-caption"><strong>Hands-On Relief</strong><span>Meals and practical support are shared directly with families and individuals in need.</span></div>
         </article>
         <article class="gallery-item">
-          <img src="assets/gallery-photo-4.webp" alt="Mission team member taking notes during outreach">
+          <img src="assets/gallery-photo-4.webp" alt="Mission team member taking notes during outreach" loading="lazy" decoding="async">
           <div class="gallery-caption"><strong>Listening & Planning</strong><span>Field notes and community engagement help strengthen care, follow-up, and ministry support.</span></div>
         </article>
         <article class="gallery-item">
-          <img src="assets/jamaica-mission-photo-2027.webp" alt="Jamaica mission trip flyer photo">
+          <img src="assets/jamaica-mission-photo-2027.webp" alt="Jamaica mission trip flyer photo" loading="lazy" decoding="async">
           <div class="gallery-caption"><strong>Jamaica Mission Focus</strong><span>Upcoming Jamaica mission opportunities will include outreach, practical service, and ministry partnership.</span></div>
         </article>
         <article class="gallery-item">
-          <img src="assets/kenya-mission-photo-2027.webp" alt="Kenya mission trip flyer photo">
+          <img src="assets/kenya-mission-photo-2027.webp" alt="Kenya mission trip flyer photo" loading="lazy" decoding="async">
           <div class="gallery-caption"><strong>Kenya Mission Focus</strong><span>Kenya outreach includes food distribution, clean-water initiatives, and Gospel-centered service.</span></div>
+        </article>
+
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-5.webp" alt="Outdoor worship setup" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Outdoor worship setup</strong><span>Outdoor ministry setup with podium and instruments prepared for service.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-6.webp" alt="Gathering on the grounds" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Gathering on the grounds</strong><span>Participants gathering outdoors for ministry and fellowship.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-7.webp" alt="Crowd in worship" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Crowd in worship</strong><span>A large outdoor crowd joins in praise during the mission visit.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-8.webp" alt="Ministry in worship" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Ministry in worship</strong><span>Worship and ministry taking place with music and open-air gathering.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-9.webp" alt="Community seated outdoors" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Community seated outdoors</strong><span>A large group seated together during outreach and teaching.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-10.webp" alt="Mission leader selfie" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Mission leader selfie</strong><span>Mission leader capturing the moment among the gathered crowd.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-11.webp" alt="Indoor gathering" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Indoor gathering</strong><span>Community members assembled indoors for a meeting or worship service.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-12.webp" alt="Fellowship indoors" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Fellowship indoors</strong><span>Participants standing and engaging during an indoor gathering.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-13.webp" alt="Prayer and worship" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Prayer and worship</strong><span>Prayerful moments shared with mission team members and local participants.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-14.webp" alt="Children resting and playing on the grass beneath a tree" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>A Moment of Fellowship</strong><span>Children spending time together beneath a tree during a community visit.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-15.webp" alt="Bananas, avocados and eggs on a table" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Everyday Essentials</strong><span>Fresh bananas, avocados and eggs arranged on a table.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-16.webp" alt="Mission team member talking with young people beside a vehicle" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Making Connections</strong><span>A moment of conversation and fellowship along the road.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-17.webp" alt="Large cooking pots and rice on an outdoor serving table" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Preparing to Serve</strong><span>Large pots of food set out for a community meal.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-18.webp" alt="Bottled water and blue food containers on a serving table" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Food and Water Outreach</strong><span>Bottled water and food containers ready for distribution.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-19.webp" alt="Smiling team member greeting a child beside bottled water" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Serving with a Smile</strong><span>A warm greeting beside supplies of bottled water.</span></div>
+        </article>
+        <article class="gallery-item">
+          <img src="assets/gallery-photo-20.webp" alt="Volunteers serving food from large pots at an outdoor table" loading="lazy" decoding="async">
+          <div class="gallery-caption"><strong>Love in Action</strong><span>Volunteers serving a meal to children and community members.</span></div>
         </article>
       </div>
 
@@ -553,19 +626,21 @@ body.mission-dialog-open{overflow:hidden}
       </div>
       <div class="video-grid">
         <article class="video-card">
-          <img src="assets/video-placeholder-1.webp" alt="Video gallery placeholder for mission highlights">
-          <div class="gallery-caption"><strong>Mission Highlights</strong><span>Add a YouTube, Facebook, Vimeo, or MP4 video here to showcase a recap from the field.</span></div>
+          <video controls playsinline preload="none" poster="assets/mission-video-1-poster.webp" aria-label="Mission team in the field" width="720" height="1280">
+            <source src="assets/mission-video-1.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="assets/mission-video-1.mp4">Watch the video.</a>
+          </video>
+          <div class="gallery-caption"><strong>Mission Team in the Field</strong><span>See moments from ROC International's community outreach. <span class="video-duration">0:23</span></span></div>
         </article>
         <article class="video-card">
-          <img src="assets/video-placeholder-2.webp" alt="Video gallery placeholder for outreach clips">
-          <div class="gallery-caption"><strong>Outreach Recap</strong><span>Use this section for short clips of food distribution, community care, or service projects.</span></div>
-        </article>
-        <article class="video-card">
-          <img src="assets/video-placeholder-3.webp" alt="Video gallery placeholder for testimonies">
-          <div class="gallery-caption"><strong>Testimonies & Stories</strong><span>Share interviews, ministry reflections, or powerful testimonies from mission partners and volunteers.</span></div>
+          <video controls playsinline preload="none" poster="assets/mission-video-2-poster.webp" aria-label="Community food outreach" width="720" height="1280">
+            <source src="assets/mission-video-2.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="assets/mission-video-2.mp4">Watch the video.</a>
+          </video>
+          <div class="gallery-caption"><strong>Community Food Outreach</strong><span>A closer look at food and fellowship in the mission field. <span class="video-duration">1:59</span></span></div>
         </article>
       </div>
-      <p class="video-note">Note: no video files or links were provided in this request, so the video area has been set up as a ready-to-fill gallery section with placeholders.</p>
+      <p class="video-note">More stories from the mission field coming soon.</p>
     </div>
   </div>
 </section>
@@ -853,6 +928,13 @@ if (!missionAlreadySeen && new Date() < new Date('2027-08-24T00:00:00+03:00')) {
   missionAutoTimer = setTimeout(() => showMissionDialog(null, ''), 1100);
 }
 
+</script>
+<script>
+// Keep one mission video playing at a time.
+const missionVideos = [...document.querySelectorAll('#gallery video')];
+missionVideos.forEach(video => video.addEventListener('play', () => {
+  missionVideos.forEach(other => { if (other !== video) other.pause(); });
+}));
 </script>
 </body>
 </html>
