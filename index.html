@@ -277,6 +277,59 @@ footer{background:#102f27;color:#dfe7e2;padding:35px 0}
  .foot{flex-direction:column;align-items:flex-start}
  .footlinks{flex-wrap:wrap}
 }
+
+/* 2027 mission trips: homepage cards and accessible promotional pop-up */
+.trip-card .card-body{gap:5px}
+.trip-card .card-img{height:134px;flex-basis:134px}
+.trip-card .trip-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;align-items:center}
+.trip-card .trip-actions .btn{font-size:.72rem;padding:9px 11px;border-radius:7px;flex:1 1 105px}
+.trip-card .trip-details{font-size:.73rem;padding:5px 0;border:0;background:transparent;color:var(--green);font-weight:900;cursor:pointer;text-align:left;margin-bottom:2px}
+.trip-card .flag{top:105px}
+.registration-pending{background:#efe7d7;color:#4d5b52;border:1px solid #d7ccba;cursor:default;box-shadow:none;text-align:center}
+.registration-pending:hover{transform:none}
+.mission-open-link{border:0;padding:0;background:transparent;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mission-dialog{width:min(940px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:0;border:1px solid rgba(213,167,53,.5);border-radius:20px;background:var(--cream);color:var(--ink);box-shadow:0 24px 100px rgba(0,0,0,.34);overflow:auto;overscroll-behavior:contain}
+.mission-dialog::backdrop{background:rgba(10,28,23,.77)}
+.mission-dialog[open]{animation:mission-appear .24s ease-out}
+@keyframes mission-appear{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.mission-modal-head{position:relative;background:linear-gradient(125deg,#133e31,#255644);color:#fff;padding:24px 64px 21px 28px;border-bottom:3px solid var(--gold)}
+.mission-modal-kicker{margin:0 0 5px;color:#f2ce72;font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:900}
+.mission-modal-head h2{font:700 clamp(1.9rem,4.2vw,2.7rem)/1.04 Georgia,serif;margin:0 0 6px;letter-spacing:-.025em}
+.mission-modal-head p{margin:0;color:#e9f0eb;font-size:.89rem}
+.mission-close{position:absolute;right:17px;top:17px;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:transparent;color:#fff;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;font:400 28px/1 system-ui}
+.mission-close:hover{background:rgba(255,255,255,.14)}
+.mission-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;padding:20px 24px 13px}
+.mission-modal-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#fff;min-width:0;box-shadow:0 5px 14px rgba(41,57,49,.06)}
+.mission-modal-image{display:block;width:100%;height:clamp(125px,17vw,190px);object-fit:cover;object-position:center}
+.mission-modal-body{padding:15px 17px 17px;display:flex;flex-direction:column;flex:1}
+.mission-modal-country{font-size:.68rem;color:var(--green3);text-transform:uppercase;letter-spacing:.13em;font-weight:900;margin:0 0 3px}
+.mission-modal-body h3{font:700 1.55rem/1.15 Georgia,serif;margin:0 0 5px;color:var(--green)}
+.mission-modal-dates{font-weight:900;color:var(--green);font-size:.9rem;margin:0 0 7px}
+.mission-modal-description{font-size:.84rem;color:#34493f;line-height:1.45;margin:0 0 11px}
+.mission-package{font-size:.75rem;background:#f7f3e9;border-radius:8px;padding:10px 11px;margin:0 0 12px;color:#34493f;line-height:1.45}
+.mission-package strong{display:block;color:var(--green);margin-bottom:3px}
+.mission-modal-actions{display:grid;gap:6px;margin-top:auto}
+.mission-modal-actions .btn{padding:11px 10px;border-radius:8px;font-size:.85rem;width:100%}
+.mission-flyer-link{color:var(--green);font-size:.76rem;text-decoration:underline;text-underline-offset:3px;text-align:center;padding:5px}
+.mission-modal-footer{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:0 24px 18px;font-size:.75rem;color:var(--muted)}
+.mission-modal-footer p{margin:0}
+.mission-modal-footer a{color:var(--green);font-weight:900;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.mission-modal-footer .sponsors{margin-top:4px;font-size:.69rem}
+.mission-dialog :focus-visible,.mission-open-link:focus-visible,.trip-card :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+body.mission-dialog-open{overflow:hidden}
+[hidden]{display:none!important}
+@media(max-width:600px){
+ .mission-dialog{width:calc(100% - 20px);max-height:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:14px}
+ .mission-modal-head{padding:21px 54px 18px 17px}
+ .mission-modal-head p{font-size:.8rem}
+ .mission-close{right:11px;top:11px;width:36px;height:36px}
+ .mission-modal-grid{grid-template-columns:1fr;padding:13px 13px 10px;gap:13px}
+ .mission-modal-image{height:145px}
+ .mission-modal-body{padding:13px}
+ .mission-modal-footer{flex-wrap:wrap;padding:0 13px 15px}
+}
+@media(prefers-reduced-motion:reduce){.mission-dialog[open]{animation:none}}
+
 </style>
 </head>
 <body>
@@ -317,15 +370,15 @@ footer{background:#102f27;color:#dfe7e2;padding:35px 0}
     <div class="count-col">
       <aside class="count-card">
         <div class="kicker">Next Mission Trip In</div>
-        <h3>Good Hope, Jamaica</h3>
-        <div class="date">July 6 – July 20, 2027</div>
+        <h3 id="countTripName">Good Hope, Jamaica</h3>
+        <div class="date" id="countTripDates">July 3–10 or July 3–17, 2027</div>
         <div class="clock">
           <div class="tick"><strong id="days">--</strong><span>DAYS</span></div>
           <div class="tick"><strong id="hours">--</strong><span>HRS</span></div>
           <div class="tick"><strong id="mins">--</strong><span>MINS</span></div>
           <div class="tick"><strong id="secs">--</strong><span>SECS</span></div>
         </div>
-        <a class="btn btn-gold" href="#trips">Learn More & Join Us&nbsp; →</a>
+        <a class="btn btn-gold" href="#trips" data-open-missions>Learn More & Join Us&nbsp; →</a>
       </aside>
     </div>
   </div>
@@ -381,27 +434,34 @@ footer{background:#102f27;color:#dfe7e2;padding:35px 0}
           <div class="eyebrow">Upcoming Mission Trips</div>
           <h2>Join Us On Mission</h2>
         </div>
-        <a class="view-link" href="#trips">View All Trips &nbsp;→</a>
+        <button class="view-link mission-open-link" type="button" data-open-missions>View Trip Details &nbsp;→</button>
       </div>
       <div class="mission-grid">
-        <article class="card">
-          <img class="card-img" src="assets/jamaica-clean.jpg" alt="Good Hope, Jamaica">
+        <article class="card trip-card">
+          <img class="card-img" src="assets/jamaica-mission-photo-2027.webp" alt="Children pictured in the Jamaica mission trip flyer">
           <div class="flag">🇯🇲</div>
           <div class="card-body">
             <h3>Good Hope, Jamaica</h3>
-            <div class="date-sm">July 6 – July 20, 2027</div>
-            <p>Help fund outreach, supply distribution, ministry, and community care alongside trusted local leaders.</p>
-            <a class="learn" href="#contact">Learn More &nbsp;→</a>
+            <div class="date-sm">July 3–10 or July 3–17, 2027</div>
+            <p>Join Gospel outreach, hurricane recovery, supply distribution, community health fairs and a rural clinic building project.</p>
+            <button class="trip-details" type="button" data-open-missions="jamaica">Trip Details &nbsp;→</button>
+            <div class="trip-actions">
+              <a class="btn btn-gold" data-jamaica-registration target="_blank" rel="noopener noreferrer" hidden>Register for Jamaica &nbsp;→</a>
+              <button class="btn registration-pending" data-jamaica-pending type="button" disabled>Registration Opening Soon</button>
+            </div>
           </div>
         </article>
-        <article class="card">
-          <img class="card-img" src="assets/kenya-clean.jpg" alt="Kenya mission trip">
+        <article class="card trip-card">
+          <img class="card-img" src="assets/kenya-mission-photo-2027.webp" alt="Volunteers distributing food and water in Kenya">
           <div class="flag">🇰🇪</div>
           <div class="card-body">
             <h3>Kenya</h3>
-            <div class="date-sm">August 10 – August 23, 2027</div>
-            <p>Your support helps provide clean-water work, medical supplies, practical service, and Gospel-centered community outreach.</p>
-            <a class="learn" href="#contact">Learn More &nbsp;→</a>
+            <div class="date-sm">August 10–23, 2027</div>
+            <p>Share the Gospel through essential supply distribution, mudslide recovery, community health fairs and a clean-water well project.</p>
+            <button class="trip-details" type="button" data-open-missions="kenya">Trip Details &nbsp;→</button>
+            <div class="trip-actions">
+              <a class="btn btn-gold" href="https://forms.gle/Z3jcazKYfwoNTx7q9" target="_blank" rel="noopener noreferrer">Register for Kenya &nbsp;→</a>
+            </div>
           </div>
         </article>
       </div>
@@ -523,6 +583,52 @@ footer{background:#102f27;color:#dfe7e2;padding:35px 0}
  </div>
 </footer>
 
+
+<!-- Mission trip registration pop-up: edit JAMAICA_REGISTRATION_URL below once the form is ready. -->
+<dialog class="mission-dialog" id="missionDialog" aria-labelledby="missionDialogTitle" aria-describedby="missionDialogIntro">
+  <header class="mission-modal-head">
+    <p class="mission-modal-kicker">ROC International &nbsp;·&nbsp; Global Missions 2027</p>
+    <h2 id="missionDialogTitle">A Call to Missions</h2>
+    <p id="missionDialogIntro">Here am I, Lord, send me. Join us in sharing the love and Gospel of Jesus Christ.</p>
+    <button class="mission-close" type="button" id="missionClose" aria-label="Close mission trip pop-up" autofocus>×</button>
+  </header>
+  <div class="mission-modal-grid">
+    <article class="mission-modal-card" id="jamaicaTripDetails">
+      <img class="mission-modal-image" src="assets/jamaica-mission-photo-2027.webp" alt="Children pictured in the Jamaica mission trip flyer" width="439" height="324">
+      <div class="mission-modal-body">
+        <p class="mission-modal-country">🇯🇲 &nbsp; Caribbean Mission</p>
+        <h3>Good Hope, Jamaica</h3>
+        <p class="mission-modal-dates">July 3–10 or July 3–17, 2027</p>
+        <p class="mission-modal-description">Serve families through Gospel outreach, supply distribution, Hurricane Melissa recovery, community health fairs and a rural clinic building project.</p>
+        <p class="mission-package"><strong>1- or 2-week travel package</strong>Airport and ground transportation, hotel accommodations, daily breakfast and bag lunch, and local guides. Payment plans available. Airfare not included.</p>
+        <div class="mission-modal-actions">
+          <a class="btn btn-gold" data-jamaica-registration target="_blank" rel="noopener noreferrer" hidden>Register for Jamaica &nbsp;→</a>
+          <button class="btn registration-pending" data-jamaica-pending type="button" disabled>Registration Opening Soon</button>
+          <a class="mission-flyer-link" href="assets/jamaica-mission-flyer-2027.webp" target="_blank" rel="noopener noreferrer">View Jamaica Trip Flyer ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="mission-modal-card" id="kenyaTripDetails">
+      <img class="mission-modal-image" src="assets/kenya-mission-photo-2027.webp" alt="Mission volunteers distributing food and water to families in Kenya" width="1100" height="577">
+      <div class="mission-modal-body">
+        <p class="mission-modal-country">🇰🇪 &nbsp; African Mission</p>
+        <h3>Kenya</h3>
+        <p class="mission-modal-dates">August 10–23, 2027</p>
+        <p class="mission-modal-description">Share the Gospel, distribute food and essential supplies, support mudslide recovery, serve at health fairs and help bring clean water through a well-digging project.</p>
+        <p class="mission-package"><strong>Travel package includes</strong>Round-trip airfare, travel insurance, airport and ground transportation, hotel accommodations, daily breakfast, local guides and translators.</p>
+        <div class="mission-modal-actions">
+          <a class="btn btn-gold" href="https://forms.gle/Z3jcazKYfwoNTx7q9" target="_blank" rel="noopener noreferrer">Register for Kenya &nbsp;→</a>
+          <a class="mission-flyer-link" href="assets/kenya-mission-flyer-2027.webp" target="_blank" rel="noopener noreferrer">View Kenya Trip Flyer ↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <footer class="mission-modal-footer" style="background:transparent;color:var(--muted)">
+    <div><p>Travel rates are subject to availability and booking confirmation.</p><p class="sponsors">Sponsored by ROC International, Families of Faith, and Dominion Covenant Fellowship.</p></div>
+    <a href="#give" id="missionSupport">Can’t go? Support the mission →</a>
+  </footer>
+</dialog>
+
 <script>
 async function copyGiveValue(button,value){
   const original=button.textContent;
@@ -538,18 +644,33 @@ async function copyGiveValue(button,value){
   setTimeout(()=>button.textContent=original,1800);
 }
 
-// Countdown: next trip, July 6, 2027 at 9:00 AM Jamaica time (UTC-05:00)
-const target = new Date("2027-07-06T09:00:00-05:00");
+// Countdown to the first day of the next mission (midnight in the destination time zone).
+const missionCountdownTrips = [
+  {name:'Good Hope, Jamaica', dates:'July 3–10 or July 3–17, 2027', start:new Date('2027-07-03T00:00:00-05:00'), end:new Date('2027-07-18T00:00:00-05:00')},
+  {name:'Kenya', dates:'August 10–23, 2027', start:new Date('2027-08-10T00:00:00+03:00'), end:new Date('2027-08-24T00:00:00+03:00')}
+];
 function renderCountdown(){
-  const diff = Math.max(0,target - new Date());
-  const days = Math.floor(diff/86400000);
-  const hours = Math.floor((diff%86400000)/3600000);
-  const mins = Math.floor((diff%3600000)/60000);
-  const secs = Math.floor((diff%60000)/1000);
-  document.getElementById("days").textContent=days;
-  document.getElementById("hours").textContent=String(hours).padStart(2,"0");
-  document.getElementById("mins").textContent=String(mins).padStart(2,"0");
-  document.getElementById("secs").textContent=String(secs).padStart(2,"0");
+  const now = new Date();
+  const trip = missionCountdownTrips.find(item => now < item.end);
+  const card = document.querySelector('.count-card');
+  const clock = card.querySelector('.clock');
+  const kicker = card.querySelector('.kicker');
+  if (!trip) {
+    kicker.textContent = 'Global Missions';
+    document.getElementById('countTripName').textContent = 'Stay Connected';
+    document.getElementById('countTripDates').textContent = 'Watch for upcoming mission trips';
+    clock.hidden = true;
+    return;
+  }
+  document.getElementById('countTripName').textContent = trip.name;
+  document.getElementById('countTripDates').textContent = trip.dates;
+  kicker.textContent = now < trip.start ? 'Next Mission Trip In' : 'Mission Trip Underway';
+  clock.hidden = now >= trip.start;
+  const diff = Math.max(0,trip.start - now);
+  document.getElementById('days').textContent = Math.floor(diff/86400000);
+  document.getElementById('hours').textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('mins').textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('secs').textContent = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
 }
 renderCountdown(); setInterval(renderCountdown,1000);
 
@@ -577,6 +698,70 @@ setInterval(()=>showSlide(current+1),7000);
 const menuBtn=document.getElementById("menuBtn"), navLinks=document.getElementById("navLinks");
 menuBtn.addEventListener("click",()=>navLinks.classList.toggle("open"));
 navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>navLinks.classList.remove("open")));
+
+// Mission trips: paste the confirmed Jamaica form URL between the quotation marks.
+const JAMAICA_REGISTRATION_URL = "";
+if (JAMAICA_REGISTRATION_URL.trim()) {
+  document.querySelectorAll('[data-jamaica-registration]').forEach(link => {
+    link.href = JAMAICA_REGISTRATION_URL.trim();
+    link.hidden = false;
+  });
+  document.querySelectorAll('[data-jamaica-pending]').forEach(button => button.hidden = true);
+}
+const missionDialog = document.getElementById('missionDialog');
+const missionClose = document.getElementById('missionClose');
+const missionSeenKey = 'rocMissionPopup2027Seen';
+let missionLastFocus = null;
+let missionAutoTimer;
+function showMissionDialog(trigger, trip) {
+  clearTimeout(missionAutoTimer);
+  if (missionDialog.open) return;
+  missionLastFocus = trigger || document.activeElement;
+  if (typeof missionDialog.showModal !== 'function') {
+    document.getElementById('trips').scrollIntoView();
+    return;
+  }
+  missionDialog.showModal();
+  document.body.classList.add('mission-dialog-open');
+  missionDialog.scrollTop = 0;
+  if (trip && window.matchMedia('(max-width: 600px)').matches) {
+    document.getElementById(trip + 'TripDetails')?.scrollIntoView({block:'start'});
+  }
+  try { sessionStorage.setItem(missionSeenKey, '1'); } catch (error) {}
+}
+function closeMissionDialog() { if (missionDialog.open) missionDialog.close(); }
+missionClose.addEventListener('click', closeMissionDialog);
+missionDialog.addEventListener('close', () => {
+  document.body.classList.remove('mission-dialog-open');
+  if (missionLastFocus && missionLastFocus !== document.body) missionLastFocus.focus({preventScroll:true});
+});
+let missionPointerOutside = false;
+function outsideMissionDialog(event) {
+  const bounds = missionDialog.getBoundingClientRect();
+  return event.target === missionDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom);
+}
+missionDialog.addEventListener('pointerdown', event => { missionPointerOutside = outsideMissionDialog(event); });
+missionDialog.addEventListener('click', event => {
+  if (missionPointerOutside && outsideMissionDialog(event)) closeMissionDialog();
+  missionPointerOutside = false;
+});
+document.querySelectorAll('[data-open-missions]').forEach(trigger => {
+  trigger.addEventListener('click', event => {
+    event.preventDefault();
+    showMissionDialog(trigger, trigger.dataset.openMissions);
+  });
+});
+document.getElementById('missionSupport').addEventListener('click', () => {
+  closeMissionDialog();
+  missionLastFocus = document.getElementById('give');
+});
+// Automatically show once per browser-tab session; manual opening is always available.
+let missionAlreadySeen = false;
+try { missionAlreadySeen = sessionStorage.getItem(missionSeenKey) === '1'; } catch (error) {}
+if (!missionAlreadySeen && new Date() < new Date('2027-08-24T00:00:00+03:00')) {
+  missionAutoTimer = setTimeout(() => showMissionDialog(null, ''), 1100);
+}
+
 </script>
 </body>
 </html>
