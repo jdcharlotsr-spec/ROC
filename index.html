@@ -358,6 +358,50 @@ body.mission-dialog-open{overflow:hidden}
 #gallery .video-duration{display:inline;color:var(--muted);font-weight:700;margin-left:6px;font-variant-numeric:tabular-nums}
 @media(max-width:650px){#gallery .video-grid{grid-template-columns:1fr}#gallery .video-card video{height:min(125vw,480px)}}
 
+
+/* Mission photo carousel — native horizontal scrolling, responsive cards */
+#gallery .gallery-panel{min-width:0}
+#gallery .photo-carousel{min-width:0;position:relative}
+#gallery .photo-carousel-track{
+  --photo-gap:14px;
+  display:flex;align-items:stretch;gap:var(--photo-gap);min-width:0;
+  overflow-x:auto;overflow-y:hidden;padding:3px 0 10px;
+  scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#cbb991 #f1e9da;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+}
+#gallery .photo-carousel-track .gallery-item{
+  flex:0 0 calc((100% - 2 * var(--photo-gap))/3);min-width:0;scroll-snap-align:start;
+  display:flex;flex-direction:column;box-shadow:none;
+}
+#gallery .photo-carousel-track .gallery-item img{height:clamp(220px,23vw,310px);object-fit:cover;object-position:center}
+#gallery .photo-carousel-track .gallery-caption{flex:1;padding:15px 16px 17px}
+#gallery .photo-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 0}
+#gallery .photo-carousel-position{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+#gallery .photo-carousel-count{white-space:nowrap;font-weight:800;font-size:.8rem;color:var(--green);font-variant-numeric:tabular-nums}
+#gallery .photo-carousel-progress{height:4px;border-radius:4px;background:#e8dfcf;max-width:150px;flex:1;overflow:hidden}
+#gallery .photo-carousel-progress span{display:block;width:0;height:100%;background:var(--gold2);transition:width .25s ease;border-radius:4px}
+#gallery .photo-carousel-buttons{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#gallery .photo-carousel-button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:42px;padding:0 12px;
+  border:1px solid rgba(23,63,53,.22);border-radius:10px;background:#fff;color:var(--green);cursor:pointer;font-weight:800;
+}
+#gallery .photo-carousel-button:hover{background:var(--green);color:#fff}
+#gallery .photo-carousel-button svg{width:20px;height:20px}
+#gallery .photo-carousel-toggle{gap:7px;font-size:.78rem}
+#gallery .photo-carousel-button:focus-visible,#gallery .photo-carousel-track:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+#gallery .photo-carousel-hint{font-size:.74rem;color:var(--muted);margin:7px 0 0}
+@media(max-width:980px){#gallery .photo-carousel-track .gallery-item{flex-basis:calc((100% - var(--photo-gap))/2)}}
+@media(max-width:650px){
+  #gallery .gallery-panel{padding:21px 14px 19px}
+  #gallery .photo-carousel-track .gallery-item{flex-basis:100%}
+  #gallery .photo-carousel-track .gallery-item img{height:clamp(230px,78vw,370px)}
+  #gallery .photo-carousel-progress{display:none}
+  #gallery .photo-carousel-controls{gap:5px}
+  #gallery .photo-carousel-buttons{gap:6px}
+  #gallery .photo-carousel-button{padding:0 9px;min-width:40px}
+}
+@media(prefers-reduced-motion:reduce){#gallery .photo-carousel-progress span{transition:none}}
+
 </style>
 </head>
 <body>
@@ -526,7 +570,8 @@ body.mission-dialog-open{overflow:hidden}
           <h2 style="font-size:1.55rem">From The Field</h2>
         </div>
       </div>
-      <div class="gallery-grid">
+      <div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label="Mission photo gallery" id="missionPhotoCarousel">
+        <div class="gallery-grid photo-carousel-track" id="missionPhotoTrack" tabindex="0" aria-label="Mission photos — use arrow keys or swipe to browse">
         <article class="gallery-item">
           <img src="assets/gallery-photo-1.webp" alt="Children and ministry team gathered outside in Kenya" loading="lazy" decoding="async">
           <div class="gallery-caption"><strong>Joyful Community Moments</strong><span>Children and community members gather during outreach and distribution in Kenya.</span></div>
@@ -616,6 +661,26 @@ body.mission-dialog-open{overflow:hidden}
           <img src="assets/gallery-photo-20.webp" alt="Volunteers serving food from large pots at an outdoor table" loading="lazy" decoding="async">
           <div class="gallery-caption"><strong>Love in Action</strong><span>Volunteers serving a meal to children and community members.</span></div>
         </article>
+        </div>
+        <div class="photo-carousel-controls" id="missionPhotoControls" hidden>
+          <div class="photo-carousel-position">
+            <span class="photo-carousel-count" id="missionPhotoCount">1–3 of 22</span>
+            <div class="photo-carousel-progress" aria-hidden="true"><span id="missionPhotoProgress"></span></div>
+          </div>
+          <div class="photo-carousel-buttons">
+            <button class="photo-carousel-button" type="button" id="missionPhotoPrev" aria-label="Previous photo" aria-controls="missionPhotoTrack">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="photo-carousel-button photo-carousel-toggle" type="button" id="missionPhotoToggle" aria-label="Pause automatic photo rotation">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="missionPhotoPlayIcon"><path d="M8 5h3v14H8zm5 0h3v14h-3z"/></svg>
+              <span id="missionPhotoToggleText">Pause</span>
+            </button>
+            <button class="photo-carousel-button" type="button" id="missionPhotoNext" aria-label="Next photo" aria-controls="missionPhotoTrack">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="photo-carousel-hint">Swipe or use the arrows to explore more moments from the field.</p>
       </div>
 
       <div class="section-title-row" style="margin-top:24px">
@@ -936,5 +1001,109 @@ missionVideos.forEach(video => video.addEventListener('play', () => {
   missionVideos.forEach(other => { if (other !== video) other.pause(); });
 }));
 </script>
+
+<script>
+(() => {
+  const root = document.getElementById('missionPhotoCarousel');
+  const track = document.getElementById('missionPhotoTrack');
+  if (!root || !track) return;
+  const cards = [...track.querySelectorAll('.gallery-item')];
+  if (!cards.length) return;
+  const controls = document.getElementById('missionPhotoControls');
+  const count = document.getElementById('missionPhotoCount');
+  const progress = document.getElementById('missionPhotoProgress');
+  const toggle = document.getElementById('missionPhotoToggle');
+  const toggleText = document.getElementById('missionPhotoToggleText');
+  const toggleIcon = document.querySelector('#missionPhotoPlayIcon path');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reducedMotion.matches;
+  let onScreen = false;
+  let hovering = false;
+  let focusOnTrack = false;
+  let targetIndex = null;
+  let settleTimer;
+  let lastMove = Date.now();
+  const interval = 5000;
+
+  controls.hidden = false;
+  cards.forEach((card, i) => {
+    card.setAttribute('role','group');
+    card.setAttribute('aria-roledescription','slide');
+    card.setAttribute('aria-label', `${i+1} of ${cards.length}`);
+  });
+  function offsets() {
+    const first = cards[0].offsetLeft;
+    return cards.map(card => card.offsetLeft - first);
+  }
+  function closestIndex() {
+    const x = track.scrollLeft;
+    const positions = offsets();
+    return positions.reduce((best, position, i) => Math.abs(position-x) < Math.abs(positions[best]-x) ? i : best, 0);
+  }
+  function updatePosition() {
+    const x = track.scrollLeft;
+    const right = x + track.clientWidth;
+    const positions = offsets();
+    // Ignore subpixel fragments that can appear while scrolling.
+    const visible = cards.map((card,i) => ({i,left:positions[i],right:positions[i]+card.offsetWidth})).filter(card => Math.min(right,card.right)-Math.max(x,card.left)>12);
+    const first = visible.length ? visible[0].i+1 : closestIndex()+1;
+    const last = visible.length ? visible[visible.length-1].i+1 : first;
+    count.textContent = `${first === last ? first : first+'–'+last} of ${cards.length}`;
+    progress.style.width = `${last/cards.length*100}%`;
+  }
+  function updateToggle() {
+    toggleText.textContent = paused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-label', paused ? 'Start automatic photo rotation' : 'Pause automatic photo rotation');
+    toggleIcon.setAttribute('d',paused ? 'M8 5v14l11-7z' : 'M8 5h3v14H8zm5 0h3v14h-3z');
+  }
+  function pause() { paused = true; lastMove = Date.now(); updateToggle(); }
+  function move(direction, manual = false) {
+    if (manual) pause();
+    const maxScroll = Math.max(0,track.scrollWidth-track.clientWidth);
+    const positions = offsets();
+    const lastIndex = positions.reduce((best, position, i) => position<=maxScroll+2 ? i : best,0);
+    const index = targetIndex === null ? closestIndex() : targetIndex;
+    let next = index + direction;
+    if (direction > 0 && (index >= lastIndex || track.scrollLeft >= maxScroll-2)) next = 0;
+    if (direction < 0 && index <= 0) next = lastIndex;
+    targetIndex = Math.min(lastIndex, Math.max(0,next));
+    const left = Math.min(maxScroll, positions[targetIndex]);
+    const wraps = Math.abs(targetIndex-index)>1;
+    track.scrollTo({left,behavior: reducedMotion.matches || wraps ? 'instant' : 'smooth'});
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => {targetIndex = null; updatePosition();}, 450);
+    lastMove = Date.now();
+  }
+  document.getElementById('missionPhotoPrev').addEventListener('click',() => move(-1,true));
+  document.getElementById('missionPhotoNext').addEventListener('click',() => move(1,true));
+  toggle.addEventListener('click',() => {paused = !paused; lastMove = Date.now(); updateToggle();});
+  track.addEventListener('scroll',updatePosition,{passive:true});
+  track.addEventListener('pointerdown',pause,{passive:true});
+  track.addEventListener('wheel',event => {if (Math.abs(event.deltaX)>Math.abs(event.deltaY) || event.shiftKey) pause();},{passive:true});
+  track.addEventListener('mouseenter',() => {hovering=true;});
+  track.addEventListener('mouseleave',() => {hovering=false;lastMove=Date.now();});
+  track.addEventListener('focusin',() => {focusOnTrack=true;});
+  track.addEventListener('focusout',() => {focusOnTrack=false;lastMove=Date.now();});
+  track.addEventListener('keydown',event => {
+    if (event.key==='ArrowRight' || event.key==='ArrowLeft') {
+      event.preventDefault(); move(event.key==='ArrowRight'?1:-1,true);
+    }
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {onScreen=entries[0].isIntersecting;lastMove=Date.now();},{threshold:.35}).observe(track);
+  } else {onScreen=true;}
+  window.addEventListener('resize',() => {targetIndex=null;updatePosition();});
+  document.addEventListener('visibilitychange',()=>{lastMove=Date.now();});
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change',event=>{if(event.matches)pause();});
+  setInterval(() => {
+    if (paused || !onScreen || hovering || focusOnTrack || document.hidden || document.querySelector('#missionDialog[open]')) return;
+    if ([...document.querySelectorAll('#gallery video')].some(video=>!video.paused && !video.ended)) return;
+    if (Date.now()-lastMove>=interval) move(1);
+  },250);
+  updateToggle();
+  updatePosition();
+})();
+</script>
+
 </body>
 </html>
